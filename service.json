@@ -1,0 +1,34 @@
+{
+  "apps": [
+    {
+      "name": "Riko-Talk-Development",
+      "script": "./server.js",
+      "watch": false,
+      "instances": 1,
+      "exec_mode": "cluster",
+      "max_memory_restart": "512M",
+      "node_args": "--max-old-space-size=512",
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "error_file": "./logs/err.log",
+      "out_file": "./logs/out.log",
+      "log_date_format": "YYYY-MM-DD HH:mm:ss Z"
+    },
+    {
+      "name": "Billing-Worker-development",
+      "script": "./workers/billingWorker.js",
+      "watch": false,
+      "instances": 1,
+      "exec_mode": "fork",
+      "max_memory_restart": "512M",
+      "node_args": "--max-old-space-size=512",
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "error_file": "./logs/billing-worker-err.log",
+      "out_file": "./logs/billing-worker-out.log",
+      "log_date_format": "YYYY-MM-DD HH:mm:ss Z"
+    }
+  ]
+}

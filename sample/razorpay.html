@@ -1,0 +1,54 @@
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+async function payNow() {
+  //const resp = await fetch("/create-order", { method: "POST" });
+  const order = {
+        "amount": 10000,
+        "amount_due": 10000,
+        "amount_paid": 0,
+        "attempts": 0,
+        "created_at": 1762233997,
+        "currency": "INR",
+        "entity": "order",
+        "id": "order_RbXyz8Jr8dROET",
+        "notes": [],
+        "offer_id": null,
+        "receipt": "receipt_1762233997792",
+        "status": "created",
+        "recharge_amount": 100,
+        "gst_amount": "18.00",
+        "net_recharge": 82
+    };// await resp.json();
+
+  const options = {
+    key: "rzp_test_RbWlpsueNIiPxj",
+    amount: order.amount,
+    currency: order.currency,
+    name: "My Company",
+    description: "Test Transaction",
+    order_id: order.id,
+    handler: async function (response) {
+        debugger
+      // Verify signature on your server
+      const verify = await fetch("/verify-payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(response)
+      });
+      const result = await verify.json();
+      alert(result.success ? "Payment Success!" : "Payment Verification Failed!");
+    },
+    prefill: {
+      name: "Ranish Patel",
+      email: "ranish@example.com",
+      contact: "9999999999"
+    },
+    theme: { color: "#528FF0" }
+  };
+
+  const rzp = new Razorpay(options);
+  rzp.open();
+}
+</script>
+
+<button onclick="payNow()">Pay Now</button>
